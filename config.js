@@ -1,3 +1,6 @@
+require("dotenv").config(); // muat .env lokal dulu, sebelum env dibaca di bawah
+const readKeyFile = require("./src/utils/readKeyFile");
+
 // Nomor bot + owner dibaca dari env (lihat .env.example).
 // Jangan hardcode nomor asli di file ini: repo ini publik.
 const botNumber = process.env.BOTWA_BOT_NUMBER || "";
@@ -33,7 +36,7 @@ module.exports = {
         id: "agnes-direct",
         name: "Agnes Direct 3.0 Flash (Cadangan)",
         baseUrl: "https://apihub.agnes-ai.com/v1",
-        apiKey: process.env.AGNES_API_KEY || (require("fs").existsSync("/home/agentuser/.agnes-key") ? require("fs").readFileSync("/home/agentuser/.agnes-key", "utf8").trim() : ""), // token akun raka.sudrajat22-agnes, file mode 600
+        apiKey: process.env.AGNES_API_KEY || readKeyFile("/home/agentuser/.agnes-key"), // token akun raka.sudrajat22-agnes, file mode 600
         model: "agnes-3.0-flash",
         isActive: true // cadangan kalau GLM langsung gagal (mis. kuota siang habis / 1113)
       },

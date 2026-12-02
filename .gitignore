@@ -27,3 +27,4 @@ MATKUL 2IA15/
 assets/*.mp3
 assets/*.opus
 logs/
+.cache/
