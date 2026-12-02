@@ -35,20 +35,26 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
    ```bash
    cd c:\BOTWATSAP
    ```
-2. Jalankan bot:
+2. Install dependensi dan siapkan env:
+   ```bash
+   npm install
+   cp .env.example .env
+   ```
+   Isi `.env` dengan nilai punyamu sendiri (nomor bot, nomor owner, kunci API). Jangan pernah commit file `.env` yang sudah terisi.
+3. Jalankan bot:
    ```bash
    npm start
    ```
-3. Terminal akan menampilkan **Pairing Code** 8-digit:
+4. Terminal akan menampilkan **Pairing Code** 8-digit:
    ```text
    KODE: >>> ABCD-1234 <<<
    ```
-4. Buka WhatsApp di HP Anda (nomor bot):
+5. Buka WhatsApp di HP Anda (nomor bot):
    - Masuk ke **Setelan / Settings** > **Perangkat Tertaut (Linked Devices)**.
    - Tekan **Tautkan Perangkat (Link a Device)**.
    - Pilih opsi **"Tautkan dengan nomor telepon saja" (Link with phone number instead)**.
    - Masukkan kode 8 digit yang muncul di terminal.
-5. Selesai! Bot akan tersambung (`ONLINE & READY 🟢`).
+6. Selesai! Bot akan tersambung (`ONLINE & READY 🟢`).
 
 ---
 
