@@ -22,8 +22,8 @@ module.exports = {
 
 ╭─「 👑 ＫＯＮＴＡＫ  ＲＥＳＭＩ 」
 │ ⭔ 👤 *Nama:* ${config.ownerName}
-│ ⭔ 📱 *Nomor:* +${config.ownerNumber} (0851000000002)
-│ ⭔ 🆔 *Owner LID:* ${config.ownerLid || "100000000000000"}
+│ ⭔ 📱 *Nomor:* +${config.ownerNumber}
+│ ⭔ 🆔 *Owner LID:* ${config.ownerLid || "-"}
 │ ⭔ 🤖 *Role:* Sovereign Creator of Claryn
 ╰───────────────────────────
 

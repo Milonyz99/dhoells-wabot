@@ -54,8 +54,8 @@ async function sendSecureResponse(arg1, arg2) {
   // Tentukan JID pribadi user
   let targetPrivateJid = "";
 
-  const knownOwnerLid = String(config.ownerLid || "100000000000000").replace(/[^0-9]/g, "");
-  const ownerNum = String(config.ownerNumber || "6281000000002").replace(/[^0-9]/g, "");
+  const knownOwnerLid = String(config.ownerLid || "").replace(/[^0-9]/g, "");
+  const ownerNum = String(config.ownerNumber || "").replace(/[^0-9]/g, "");
   const isOwnerVerified = Boolean(
     isOwner ||
     senderNumber === ownerNum ||
