@@ -2,7 +2,7 @@
  * ownerGate.js — SATU-SATUNYA sumber kebenaran status Owner BOTWATSAP.
  *
  * ATURAN ABSOLUT:
- * - Owner HANYA nomor Musa: 6281000000002 (atau LID WhatsApp-nya 100000000000000).
+ * - Owner HANYA nomor yang diatur di env (BOTWA_OWNER_NUMBER / BOTWA_OWNER_LID).
  * - BUKAN nomor bot, BUKAN fromMe (pesan dari akun bot sendiri), BUKAN akhiran
  *   nomor (endsWith), BUKAN daftar config.owners, BUKAN klaim di teks pesan,
  *   nama profil, atau isi memori.
@@ -10,12 +10,14 @@
  *   Jangan pernah menulis ulang logika owner di file lain.
  */
 
-const OWNER_NUMBER = "6281000000002";
-const OWNER_LID = "100000000000000";
+// Nomor + LID owner dibaca dari env. Jangan hardcode nomor asli di sini:
+// repo ini publik. Di VPS, env diisi sebelum bot jalan.
+const OWNER_NUMBER = process.env.BOTWA_OWNER_NUMBER || "";
+const OWNER_LID = process.env.BOTWA_OWNER_LID || "";
 
 /**
  * Normalisasi nomor telepon ke format kanonik Indonesia (62xx).
- * "0851000000002" -> "6281000000002"; "6281000000002" tetap.
+ * "085912345678" -> "628912345678"; "628912345678" tetap.
  * LID (15 digit, bukan awalan 62/08) dikembalikan apa adanya.
  */
 function normalizePhoneNumber(value) {

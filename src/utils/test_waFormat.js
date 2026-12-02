@@ -39,7 +39,7 @@ const chunks = split(long);
 assert.ok(chunks.length > 1, "harus ter-split");
 assert.ok(chunks.every((c) => c.length <= 3800), "chunk kepanjangan: " + chunks.map((c) => c.length));
 // 9b. Nomor HP jangan diformat (harus bisa di-copy utuh)
-assert.equal(f("Nomor: 6281234567890 dan 0851000000002"), "Nomor: 6281234567890 dan 0851000000002");
+assert.equal(f("Nomor: 6281234567890 dan 081234567890"), "Nomor: 6281234567890 dan 081234567890");
 // 9c. Judul tebal setelah tabel JANGAN ditelan jadi sel tabel
 const afterTable = f("| a | b |\n|---|---|\n| 1 | 2 |\n\n**Kode COBOL**\n```cobol\nX.\n```");
 assert.ok(afterTable.includes("*Kode COBOL*"), afterTable);

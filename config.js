@@ -1,17 +1,22 @@
+// Nomor bot + owner dibaca dari env (lihat .env.example).
+// Jangan hardcode nomor asli di file ini: repo ini publik.
+const botNumber = process.env.BOTWA_BOT_NUMBER || "";
+const ownerNumber = process.env.BOTWA_OWNER_NUMBER || "";
+const ownerLid = process.env.BOTWA_OWNER_LID || "";
+const ownerDigits = ownerNumber.replace(/^62/, "");
+const ownerFormats = [ownerNumber];
+if (ownerDigits) ownerFormats.push("0" + ownerDigits, ownerDigits);
+if (ownerLid) ownerFormats.push(ownerLid);
+
 module.exports = {
   botName: "CLARYN",
-  botNumber: "6281000000001",
-  ownerNumber: "6281000000002",
-  // OWNER ONLY — hanya nomor Musa, dalam semua format penulisannya.
+  botNumber,
+  ownerNumber,
+  // OWNER ONLY — hanya nomor owner, dalam semua format penulisannya.
   // JANGAN tambah nomor lain ke sini (termasuk nomor bot!). Status owner
   // ditentukan oleh src/utils/ownerGate.js, bukan daftar ini.
-  owners: [
-    "6281000000002",
-    "0851000000002",
-    "851000000002",
-    "100000000000000"
-  ],
-  ownerLid: "100000000000000",
+  owners: ownerFormats.filter(Boolean),
+  ownerLid,
   ownerName: "Musa Abdul",
   prefix: ".",
   timezone: "Asia/Jakarta",
